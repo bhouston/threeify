@@ -7,7 +7,7 @@ export enum EulerOrder3 {
   YZX,
   ZYX,
   ZXY,
-  Default = XYZ
+  Default = XYZ,
 }
 
 export type Euler3JSON = number[];
@@ -17,11 +17,11 @@ export class Euler3 {
     public x = 0,
     public y = 0,
     public z = 0,
-    public order: EulerOrder3 = EulerOrder3.XYZ
+    public order: EulerOrder3 = EulerOrder3.XYZ,
   ) {}
 
   getHashCode(): number {
-    return hashFloat4(this.x, this.y, this.z, this.order as number);
+    return hashFloat4(this.x, this.y, this.z, this.order);
   }
 
   clone(result = new Euler3()): Euler3 {

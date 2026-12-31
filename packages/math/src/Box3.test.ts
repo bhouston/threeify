@@ -1,4 +1,4 @@
-// a set of ts-jest unit tests that ensure the correct functionality of the class Box3
+// a set of Vitest unit tests that ensure the correct functionality of the class Box3
 
 import { Box3 } from './Box3.js';
 import { Vec3 } from './Vec3.js';

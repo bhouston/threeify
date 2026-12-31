@@ -1,41 +1,11 @@
 {
-  "eslint.probe": ["javascript", "javascriptreact", "typescript", "json"],
+  "editor.rulers": [120],
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "file",
   "editor.formatOnPaste": true,
-  "cSpell.words": [
-    "barycoord",
-    "bilt",
-    "BTDF",
-    "clearcoat",
-    "Cubemap",
-    "Equirectangular",
-    "Framebuffers",
-    "gaussianblur",
-    "glsl",
-    "GLTF",
-    "glxo",
-    "Halton",
-    "interruptible",
-    "Khronos",
-    "lambertian",
-    "lerp",
-    "Mipmaps",
-    "msaa",
-    "nodenext",
-    "Nullary",
-    "reserialization",
-    "reserialized",
-    "RGBE",
-    "Slerp",
-    "Texels",
-    "threeify",
-    "threekit"
-  ],
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.codeActionsOnSave": ["source.formatDocument", "source.fixAll.eslint"],
-  "[glsl]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.codeActionsOnSave": ["source.formatDocument"]
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit"
   },
-  "files.exclude": {}
+  "oxc.useExecPath": true
 }

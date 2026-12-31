@@ -3,31 +3,26 @@
 export interface IBackgroundRequest {
   id: number;
   type: string;
-  parameters: any;
+  parameters: unknown;
   buffers?: ArrayBuffer[];
 }
 
 export interface IBackgroundResponse {
   requestId: number;
-  result: any;
+  result: unknown;
   buffers?: ArrayBuffer[];
 }
 
-export type WorkerRequestHandler = (
-  request: IBackgroundRequest
-) => IBackgroundResponse;
+export type WorkerRequestHandler = (request: IBackgroundRequest) => IBackgroundResponse;
 
 // self.onmessage = (event) => this.onMessage(event);
 
 export class BackgroundWorker {
-  public handlers = new Map<
-    string,
-    (request: IBackgroundRequest) => Promise<IBackgroundResponse>
-  >();
+  public handlers = new Map<string, (request: IBackgroundRequest) => Promise<IBackgroundResponse>>();
 
   constructor() {}
 
-  onMessage(event: MessageEvent<any>) {
+  onMessage(event: MessageEvent) {
     const request = event.data as IBackgroundRequest;
     //console.log('Worker: received request', request.id);
     this.processRequest(request)
@@ -35,26 +30,25 @@ export class BackgroundWorker {
         const message = {
           type: 'completed',
           requestId: response.requestId,
-          result: response.result
+          result: response.result,
         };
         self.postMessage(message);
         //console.log('Worker: completed task', request.id);
         return;
       })
-      .catch((error: any) => {
+      .catch((error: unknown) => {
         //console.error('Worker: error processing task', request, error);
         self.postMessage({
           type: 'error',
           requestId: request.id,
-          message: (error as Error).message || 'no message'
+          message: (error as Error).message || 'no message',
         });
       });
   }
 
   processRequest(request: IBackgroundRequest): Promise<IBackgroundResponse> {
     const handler = this.handlers.get(request.type);
-    if (handler === undefined)
-      throw new Error(`Unknown task type ${request.type}`);
+    if (handler === undefined) throw new Error(`Unknown task type ${request.type}`);
     return handler(request);
   }
 }

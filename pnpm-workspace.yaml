@@ -1,0 +1,9 @@
+packages:
+  - tools/*
+  - packages/*
+  - examples
+
+linkWorkspacePackages: true
+allowBuilds:
+  esbuild: true
+  nx: false

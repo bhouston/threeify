@@ -7,15 +7,15 @@ export default {
     [
       '@semantic-release/npm',
       {
-        npmPublish: false // Lerna will handle the publishing
-      }
+        npmPublish: false, // Lerna will handle the publishing
+      },
     ],
     [
       'semantic-release-lerna',
       {
-        lernaCommand: 'npx lerna'
-      }
+        lernaCommand: 'pnpm exec lerna',
+      },
     ],
-    '@semantic-release/git'
-  ]
+    '@semantic-release/git',
+  ],
 };

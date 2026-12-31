@@ -5,10 +5,7 @@
 // * @bhouston
 //
 
-import {
-  ComponentType,
-  componentTypeSizeOf
-} from '../renderers/webgl/buffers/ComponentType.js';
+import { ComponentType, componentTypeSizeOf } from '../renderers/webgl/buffers/ComponentType.js';
 import { AttributeData } from './AttributeData.js';
 
 export class Attribute {
@@ -22,7 +19,7 @@ export class Attribute {
     public componentType: ComponentType,
     public vertexStride: number,
     public byteOffset: number,
-    public normalized: boolean
+    public normalized: boolean,
   ) {
     this.bytesPerComponent = componentTypeSizeOf(this.componentType);
     this.bytesPerVertex = this.bytesPerComponent * this.componentsPerVertex;
@@ -39,85 +36,75 @@ export class Attribute {
 // TODO: Figure out how to replace these below with TypeScript templates
 // see here for ideas: https://www.typescriptlang.org/docs/handbook/advanced-types.html
 export function makeUint8Attribute(
-  array: Uint8Array | number[],
+  array: Uint8Array<ArrayBuffer> | number[],
   componentsPerVertex = 1,
-  normalized = false
+  normalized = false,
 ): Attribute {
   return new Attribute(
-    new AttributeData(
-      (array instanceof Uint8Array ? array : new Uint8Array(array)).buffer
-    ),
+    new AttributeData((array instanceof Uint8Array ? array : new Uint8Array(array)).buffer),
     componentsPerVertex,
     ComponentType.UnsignedByte,
     -1,
     0,
-    normalized
+    normalized,
   );
 }
 
 export function makeInt16Attribute(
-  array: Int16Array | number[],
+  array: Int16Array<ArrayBuffer> | number[],
   componentsPerVertex = 1,
-  normalized = false
+  normalized = false,
 ): Attribute {
   return new Attribute(
-    new AttributeData(
-      (array instanceof Int16Array ? array : new Int16Array(array)).buffer
-    ),
+    new AttributeData((array instanceof Int16Array ? array : new Int16Array(array)).buffer),
     componentsPerVertex,
     ComponentType.UnsignedShort,
     -1,
     0,
-    normalized
+    normalized,
   );
 }
 
 export function makeUint32Attribute(
-  array: Uint32Array | number[],
+  array: Uint32Array<ArrayBuffer> | number[],
   componentsPerVertex = 1,
-  normalized = false
+  normalized = false,
 ): Attribute {
   return new Attribute(
-    new AttributeData(
-      (array instanceof Uint32Array ? array : new Uint32Array(array)).buffer
-    ),
+    new AttributeData((array instanceof Uint32Array ? array : new Uint32Array(array)).buffer),
     componentsPerVertex,
     ComponentType.UnsignedInt,
     -1,
     0,
-    normalized
+    normalized,
   );
 }
 export function makeInt32Attribute(
-  array: Int32Array | number[],
+  array: Int32Array<ArrayBuffer> | number[],
   componentsPerVertex = 1,
-  normalized = false
+  normalized = false,
 ): Attribute {
   return new Attribute(
-    new AttributeData(
-      (array instanceof Int32Array ? array : new Int32Array(array)).buffer
-    ),
+    new AttributeData((array instanceof Int32Array ? array : new Int32Array(array)).buffer),
     componentsPerVertex,
     ComponentType.Int,
     -1,
     0,
-    normalized
+    normalized,
   );
 }
 
 export function makeFloat32Attribute(
-  array: Float32Array | number[],
+  array: Float32Array<ArrayBuffer> | number[],
   componentsPerVertex = 1,
-  normalized = false
+  normalized = false,
 ): Attribute {
   return new Attribute(
-    new AttributeData(
-      (array instanceof Float32Array ? array : new Float32Array(array)).buffer
-    ),
+    new AttributeData((array instanceof Float32Array ? array : new Float32Array(array)).buffer),
     componentsPerVertex,
     ComponentType.Float,
     -1,
     0,
-    normalized
+    normalized,
   );
 }

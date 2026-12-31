@@ -3,10 +3,7 @@
   "include": ["src"],
   "compilerOptions": {
     "outDir": "dist",
-    "plugins": [
-      {
-        "transform": "@threeify/typescript-plugin-glsl-transpiler"
-      }
-    ]
-  }
+    "rootDir": "src"
+  },
+  "exclude": ["**/*.test.ts"]
 }

@@ -1,18 +1,18 @@
 {
   "name": "@threeify/math",
-  "description": "Computer graphics oriented, High performance, tree-shakeable, TypeScript 3D vector math library.",
   "version": "4.0.4",
-  "type": "module",
-  "types": "./dist/index.d.ts",
-  "main": "./dist/index.js",
+  "gitHead": "e851f7c9ab6e9ce71a875d293e6318bf5c261bc0",
+  "description": "Computer graphics oriented, High performance, tree-shakeable, TypeScript 3D vector math library.",
   "source": "./src/index.ts",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "build": "glsl-transpiler && tsc",
-    "watch": "glsl-transpiler  -r src -o dist --watch & tsc --watch"
+    "watch": "glsl-transpiler  -r src -o dist --watch & tsc --watch",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@threeify/build": "*",
-    "@threeify/glsl-transpiler": "^4.0.4"
-  },
-  "gitHead": "e851f7c9ab6e9ce71a875d293e6318bf5c261bc0"
+    "@threeify/glsl-transpiler": "workspace:^"
+  }
 }

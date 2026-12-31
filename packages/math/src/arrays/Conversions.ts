@@ -1,15 +1,8 @@
-import {
-  arrayToColor4,
-  color4ToArray,
-  rgbeToLinear
-} from '../Color4.Functions.js';
+import { arrayToColor4, color4ToArray, rgbeToLinear } from '../Color4.Functions.js';
 import { Color4 } from '../Color4.js';
 import { float32ToFloat16 } from '../utils/fp16.js';
 
-export function normalizedByteToFloat32s(
-  sourceArray: Uint8Array,
-  result: Float32Array | undefined = undefined
-): Float32Array {
+export function normalizedByteToFloat32s(sourceArray: Uint8Array, result?: Float32Array): Float32Array {
   const scale = 1 / 255;
   if (result === undefined) {
     result = new Float32Array(sourceArray.length);
@@ -19,10 +12,7 @@ export function normalizedByteToFloat32s(
   }
   return result;
 }
-export function float32sToNormalizedBytes(
-  sourceArray: Float32Array,
-  result: Uint8Array | undefined = undefined
-): Uint8Array {
+export function float32sToNormalizedBytes(sourceArray: Float32Array, result?: Uint8Array): Uint8Array {
   const scale = 255;
   if (result === undefined) {
     result = new Uint8Array(sourceArray.length);
@@ -33,10 +23,7 @@ export function float32sToNormalizedBytes(
   return result;
 }
 
-export function normalizedByteToFloat16s(
-  sourceArray: Uint8Array,
-  result: Uint16Array | undefined = undefined
-): Uint16Array {
+export function normalizedByteToFloat16s(sourceArray: Uint8Array, result?: Uint16Array): Uint16Array {
   const scale = 1 / 255;
   if (result === undefined) {
     result = new Uint16Array(sourceArray.length);
@@ -47,10 +34,7 @@ export function normalizedByteToFloat16s(
   return result;
 }
 
-export function float32sToFloat16s(
-  sourceArray: Float32Array,
-  result: Uint16Array | undefined = undefined
-): Uint16Array {
+export function float32sToFloat16s(sourceArray: Float32Array, result?: Uint16Array): Uint16Array {
   if (result === undefined) {
     result = new Uint16Array(sourceArray.length);
   }
@@ -60,10 +44,7 @@ export function float32sToFloat16s(
   return result;
 }
 
-export function float32RGBEToFloat32Linear(
-  sourceArray: Float32Array,
-  result: Float32Array | undefined = undefined
-): Float32Array {
+export function float32RGBEToFloat32Linear(sourceArray: Float32Array, result?: Float32Array): Float32Array {
   if (result === undefined) {
     result = new Float32Array(sourceArray.length);
   }

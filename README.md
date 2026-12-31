@@ -110,29 +110,26 @@ Check out the git repository
 git clone git@github.com:bhouston/threeify.git
 ```
 
-Install dependencies
+Use the Node version in `.nvmrc` and the pnpm version in `package.json`. Build once to generate shader modules and workspace declarations.
 
 ```sh
-npm install
+pnpm install
+pnpm build
 ```
 
 Run in watch mode
 
 ```sh
-npm run dev
+pnpm watch
 ```
 
 Start example server
 
 ```sh
-npm run start -w=examples-server
+pnpm --filter examples-server start
 ```
 
-Build for production
-
-```sh
-npm run build
-```
+Run `pnpm test` for Vitest, `pnpm tsc` for type checks, `pnpm lint` for type-aware Oxlint, and `pnpm format` to apply Oxfmt.
 
 ## Contributors
 
