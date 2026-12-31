@@ -7,3 +7,9 @@ linkWorkspacePackages: true
 allowBuilds:
   esbuild: true
   nx: false
+
+minimumReleaseAgeExclude:
+  - verifyscript
+  - '@verifyscript/*'
+  - '@clidoc/*'
+  - yargs-file-commands
