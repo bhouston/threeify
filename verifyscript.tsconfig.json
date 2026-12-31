@@ -1,6 +1,4 @@
 {
   "extends": "./tsconfig.json",
-  "include": [
-    "packages/math/src/Functions.ts"
-  ]
+  "include": ["packages/math/src/Functions.ts"]
 }
