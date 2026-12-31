@@ -113,25 +113,26 @@ git clone git@github.com:bhouston/threeify.git
 Install dependencies
 
 ```sh
-npm install
+pnpm install
+pnpm build
 ```
 
 Run in watch mode
 
 ```sh
-npm run dev
+pnpm watch
 ```
 
 Start example server
 
 ```sh
-npm run start -w=examples-server
+pnpm --filter examples-server start
 ```
 
 Build for production
 
 ```sh
-npm run build
+pnpm build
 ```
 
 ## Contributors

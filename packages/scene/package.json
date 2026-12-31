@@ -1,24 +1,25 @@
 {
   "name": "@threeify/scene",
   "version": "4.0.4",
-  "type": "module",
-  "types": "./dist/index.d.ts",
-  "main": "./dist/index.js",
+  "gitHead": "e851f7c9ab6e9ce71a875d293e6318bf5c261bc0",
   "source": "./src/index.ts",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "build": "glsl-transpiler  -r src -o dist && tsc",
     "watch": "glsl-transpiler -r src -o src --watch & tsc --watch"
   },
   "dependencies": {
-    "@threeify/core": "^4.0.4",
-    "@threeify/math": "^4.0.4",
+    "@gltf-transform/core": "^2.5.1",
+    "@gltf-transform/extensions": "^2.5.1",
+    "@threeify/core": "workspace:^",
+    "@threeify/math": "workspace:^",
     "draco3dgltf": "^1.5.5",
     "meshoptimizer": "^0.18.1"
   },
   "devDependencies": {
-    "@threeify/build": "*",
-    "@threeify/glsl-transpiler": "^4.0.4",
+    "@threeify/glsl-transpiler": "workspace:^",
     "@types/draco3dgltf": "^1.4.0"
-  },
-  "gitHead": "e851f7c9ab6e9ce71a875d293e6318bf5c261bc0"
+  }
 }

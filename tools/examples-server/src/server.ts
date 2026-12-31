@@ -12,7 +12,7 @@ import { getExampleDescriptions } from './getExampleDescriptions.js';
 
 console.log('EXAMPLES_ROOT', EXAMPLES_ROOT);
 console.log('ASSETS_ROOT', ASSETS_ROOT);
-(async () => {
+void (async () => {
   console.log('Specifying Server...');
   const app = new Koa();
   const router = new Router();
@@ -23,8 +23,8 @@ console.log('ASSETS_ROOT', ASSETS_ROOT);
     compress({
       filter() {
         return true;
-      }
-    })
+      },
+    }),
   );
 
   app.use(mount('/assets', staticCache(ASSETS_ROOT, { maxAge: 60 })));

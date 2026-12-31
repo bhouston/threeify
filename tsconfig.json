@@ -5,7 +5,7 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "lib": ["es2020", "dom"],
-    "typeRoots": ["node_modules/@types"],
+    "types": ["node", "vitest/globals"],
 
     "strict": true,
     "esModuleInterop": true,

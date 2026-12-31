@@ -35,7 +35,7 @@ export enum ComponentType {
   /**
    * 32-bit IEEE floating point number
    */
-  Float = GL.FLOAT
+  Float = GL.FLOAT,
   /**
    * 16-bit IEEE floating point number
    */
@@ -56,5 +56,5 @@ export function componentTypeSizeOf(componentType: ComponentType): number {
     case ComponentType.UnsignedInt:
       return 4;
   }
-  throw new Error(`unsupported component type: ${componentType}`);
+  throw new Error(`unsupported component type: ${String(componentType)}`);
 }

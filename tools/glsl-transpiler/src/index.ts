@@ -8,20 +8,15 @@ import watch from 'watch';
 import { getOptions } from './options.js';
 import { transpile } from './transpiler.js';
 
-function throttle<T extends (...args: any[]) => any>(
-  callback: T,
-  delay: number
-): T {
-  let timer: NodeJS.Timer | null = null;
-
-  return function (this: any, ...args: any[]) {
-    if (timer === null) {
-      timer = setTimeout(() => {
-        callback.apply(this, args);
-        timer = null;
-      }, delay);
-    }
-  } as T;
+function throttle(callback: () => Promise<void>, delay: number) {
+  let timer: NodeJS.Timeout | undefined;
+  return () => {
+    if (timer !== undefined) return;
+    timer = setTimeout(() => {
+      timer = undefined;
+      callback().catch(console.error);
+    }, delay);
+  };
 }
 
 export async function main() {
@@ -58,14 +53,14 @@ export async function main() {
     const src = path.join(rootDir, file);
     const dest = path.join(outDir, file) + '.ts';
     //console.log(`transpiling ${src} to ${dest}`);
-    transpile(src, dest, options);
+    await transpile(src, dest, options);
   }
 
   // watch for changes
   if (options.watch) {
     console.log('glsl-transpiler - watching for changes');
 
-    const trottleRecompiler = throttle(async () => {
+    const throttleRecompiler = throttle(async () => {
       // find all the glsl files in the root directory
       const files = await glob('**/*.glsl', { cwd: rootDir });
 
@@ -74,14 +69,14 @@ export async function main() {
         const src = path.join(rootDir, file);
         const dest = path.join(outDir, file) + '.ts';
         //console.log(`transpiling ${src} to ${dest}`);
-        transpile(src, dest, options);
+        await transpile(src, dest, options);
       }
     }, 0);
 
     watch.watchTree(rootDir, (f, _curr, _prev) => {
       if (f.endsWith('.glsl')) {
         console.log('glsl-transpiler - recompile on changes', f);
-        trottleRecompiler();
+        throttleRecompiler();
       }
     });
   }

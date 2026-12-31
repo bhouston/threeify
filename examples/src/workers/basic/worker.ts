@@ -1,14 +1,9 @@
-import {
-  BackgroundWorker,
-  IBackgroundRequest,
-  IBackgroundResponse,
-  sleep
-} from '@threeify/core';
+import { BackgroundWorker, IBackgroundRequest, IBackgroundResponse, sleep } from '@threeify/core';
 
 const backgroundWorker = new BackgroundWorker();
 
 backgroundWorker.handlers.set('delay', (request: IBackgroundRequest) => {
-  const delay = request.parameters.delay;
+  const delay = (request.parameters as { delay: number }).delay;
   const start = Date.now();
   while (Date.now() - start < delay) {
     // do nothing
@@ -17,12 +12,12 @@ backgroundWorker.handlers.set('delay', (request: IBackgroundRequest) => {
   return Promise.resolve({
     requestId: request.id,
     result: delay,
-    buffers: undefined
+    buffers: undefined,
   } as IBackgroundResponse);
 });
 
 backgroundWorker.handlers.set('delay-async', (request: IBackgroundRequest) => {
-  const delay = request.parameters.delay;
+  const delay = (request.parameters as { delay: number }).delay;
   const promise = new Promise<IBackgroundResponse>((resolve, _reject) => {
     sleep(delay)
       .then(() => {
@@ -30,10 +25,10 @@ backgroundWorker.handlers.set('delay-async', (request: IBackgroundRequest) => {
         return resolve({
           requestId: request.id,
           result: delay,
-          buffers: undefined
-        } as IBackgroundResponse);
+          buffers: undefined,
+        });
       })
-      .catch((error: any) => {
+      .catch((error: unknown) => {
         console.error(error);
       });
   });
