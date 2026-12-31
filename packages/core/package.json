@@ -20,7 +20,8 @@
   },
   "scripts": {
     "build": "glsl-transpiler -r src -o src && tsc",
-    "watch": "glsl-transpiler -r src -o src --watch & tsc --watch"
+    "watch": "glsl-transpiler -r src -o src --watch & tsc --watch",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@threeify/math": "workspace:^"

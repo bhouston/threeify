@@ -9,7 +9,8 @@
   "types": "./dist/index.d.ts",
   "scripts": {
     "build": "glsl-transpiler && tsc",
-    "watch": "glsl-transpiler  -r src -o dist --watch & tsc --watch"
+    "watch": "glsl-transpiler  -r src -o dist --watch & tsc --watch",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@threeify/glsl-transpiler": "workspace:^"

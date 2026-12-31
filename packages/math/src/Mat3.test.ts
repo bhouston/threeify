@@ -1,4 +1,4 @@
-// a set of ts-jest unit tests that ensure the correct functionality of the class Mat3
+// a set of Vitest unit tests that ensure the correct functionality of the class Mat3
 
 import { Mat3 } from './Mat3.js';
 

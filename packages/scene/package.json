@@ -8,7 +8,8 @@
   "types": "./dist/index.d.ts",
   "scripts": {
     "build": "glsl-transpiler  -r src -o dist && tsc",
-    "watch": "glsl-transpiler -r src -o src --watch & tsc --watch"
+    "watch": "glsl-transpiler -r src -o src --watch & tsc --watch",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@gltf-transform/core": "^2.5.1",

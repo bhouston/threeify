@@ -10,7 +10,8 @@
   "types": "dist",
   "scripts": {
     "build": "glsl-transpiler -r src -o src && tsc --noEmit && threeify-build src/**/index.ts --bundle --optimize",
-    "watch": "glsl-transpiler -r src -o src --watch & tsc --noEmit --watch & threeify-build src/**/index.ts --bundle --serve"
+    "watch": "glsl-transpiler -r src -o src --watch & tsc --noEmit --watch & threeify-build src/**/index.ts --bundle --serve",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@threeify/core": "workspace:^",

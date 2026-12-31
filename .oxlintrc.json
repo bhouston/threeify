@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": ["**/*.glsl.ts", "assets/**", "**/*.glsl.ts"],
+  "ignorePatterns": ["assets/**", "**/*.glsl.ts"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn"

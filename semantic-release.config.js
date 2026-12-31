@@ -13,7 +13,7 @@ export default {
     [
       'semantic-release-lerna',
       {
-        lernaCommand: 'npx lerna',
+        lernaCommand: 'pnpm exec lerna',
       },
     ],
     '@semantic-release/git',
