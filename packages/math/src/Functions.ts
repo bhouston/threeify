@@ -67,6 +67,15 @@ export function radToDeg(radian: number): number {
   return radian * (180 / Math.PI);
 }
 
+/**
+ * The bitwise test uses the low 32 bits. Within the unsigned 32-bit
+ * domain, one is the only odd power of two.
+ * @numeric int
+ * @requires value >= 0 && value <= 4294967295
+ * @ensures value !== 0 || !result
+ * @ensures value !== 1 || result
+ * @ensures value <= 1 || value % 2 === 0 || !result
+ */
 export function isPow2(value: number): boolean {
   return (value & (value - 1)) === 0 && value !== 0;
 }
@@ -95,6 +104,10 @@ export function parseSafeFloats(text: string, fallback = 0): number[] {
     .map((value) => parseSafeFloat(value, fallback));
 }
 
+/**
+ * @ensures result.startsWith('[') && result.endsWith(']')
+ * @ensures elements.length !== 0 || result === '[]'
+ */
 export function toSafeString(elements: number[]): string {
   return `[${elements.join(',')}]`;
 }

@@ -44,7 +44,7 @@
     "@semantic-release/git": "^10.0.1",
     "@types/node": "^22.20.5",
     "@types/offscreencanvas": "^2019.7.0",
-    "@verifyscript/core": "0.0.24",
+    "@verifyscript/core": "0.0.26",
     "@vitest/coverage-v8": "^5.1.2",
     "husky": "^9.1.7",
     "lerna": "^9.0.0",
@@ -55,7 +55,7 @@
     "semantic-release": "^22.0.8",
     "semantic-release-lerna": "^2.0.0",
     "typescript": "~5.9.3",
-    "verifyscript": "0.0.24",
+    "verifyscript": "0.0.26",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   },
